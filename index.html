@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Cookie Hunter - Real World Adventure</title>
+    <meta name="description"
+        content="Explore real streets using Google Maps and find hidden cookies in this immersive first-person mobile game">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Game Container -->
+    <div id="game-container">
+        <div id="map-view"></div>
+        <div id="player-third-person" class="hidden">
+            <img src="player_character_back_1768006317168.png" alt="Player Character" id="player-sprite">
+        </div>
+    </div>
+
+    <!-- Game Controls Overlay -->
+    <div id="game-controls">
+        <div class="control-group">
+            <div id="map-type-controls" class="control-subgroup">
+                <button class="mode-button active" data-mode="roadmap">Map</button>
+                <button class="mode-button" data-mode="satellite">Satellite</button>
+                <button class="mode-button" data-mode="hybrid">Hybrid</button>
+            </div>
+        </div>
+        <button id="exit-game" class="control-button exit-button" title="Exit Game">
+            <span class="icon">🚪</span>
+            <span class="label">Exit</span>
+        </button>
+    </div>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+        <div id="top-bar">
+            <div class="hud-item">
+                <span class="hud-label">Score</span>
+                <span id="score" class="hud-value">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Cookies</span>
+                <span id="cookies-remaining" class="hud-value">12/12</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Time</span>
+                <span id="timer" class="hud-value">0:00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div id="mobile-controls">
+        <!-- Virtual Joystick -->
+        <div id="joystick-container">
+            <div id="joystick-base">
+                <div id="joystick-stick"></div>
+            </div>
+            <div class="control-hint">Move</div>
+        </div>
+
+        <!-- Look Control Hint -->
+        <div id="look-hint">
+            <div class="control-hint">Swipe to Look</div>
+        </div>
+    </div>
+
+    <!-- Instructions Overlay -->
+    <div id="instructions-overlay" class="overlay active">
+        <div class="overlay-content">
+            <h1>🍪 Cookie Hunter</h1>
+            <p class="subtitle">Find all the cookies on real streets!</p>
+
+            <div class="instructions-grid">
+                <div class="instruction-section">
+                    <h2>📱 Mobile Controls</h2>
+                    <ul>
+                        <li><strong>Tap arrows:</strong> Navigate streets</li>
+                        <li><strong>Drag:</strong> Look around</li>
+                        <li><strong>Tap cookie:</strong> Collect it</li>
+                    </ul>
+                </div>
+
+                <div class="instruction-section">
+                    <h2>💻 Desktop Controls</h2>
+                    <ul>
+                        <li><strong>Click arrows:</strong> Navigate streets</li>
+                        <li><strong>Drag:</strong> Look around</li>
+                        <li><strong>Click cookie:</strong> Collect it</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="objective">Collect all the cookies hidden on real streets!</p>
+
+            <div class="game-settings">
+                <div class="setting-item">
+                    <label for="start-address">📍 Starting Address:</label>
+                    <input type="text" id="start-address" placeholder="Times Square, New York, NY" value="Times Square, New York, NY">
+                </div>
+                <div class="setting-item">
+                    <label for="cookie-count">🍪 Number of Cookies:</label>
+                    <input type="number" id="cookie-count" min="1" max="50" value="10">
+                </div>
+            </div>
+
+            <button id="start-button" class="primary-button">Start Game</button>
+            <div id="address-error" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Win Screen -->
+    <div id="win-overlay" class="overlay">
+        <div class="overlay-content">
+            <h1 class="win-title">🎉 Victory!</h1>
+            <p class="win-message">You found all the cookies!</p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Final Score</span>
+                    <span id="final-score" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time</span>
+                    <span id="final-time" class="stat-value">0:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Cookies Found</span>
+                    <span id="final-cookies" class="stat-value">12</span>
+                </div>
+            </div>
+
+            <button id="restart-button" class="primary-button">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-overlay" class="overlay active">
+        <div class="overlay-content">
+            <div class="loader"></div>
+            <p>Loading game...</p>
+        </div>
+    </div>
+
+    <!-- API Keys -->
+    <script src="keys.js"></script>
+
+    <!-- Configuration -->
+    <script src="config.js"></script>
+
+    <!-- Google Maps API -->
+    <script>
+        // Load Google Maps API with key from keys.js
+        (function () {
+            const script = document.createElement('script');
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEYS.GOOGLE_MAPS}&callback=initMap&libraries=geometry`;
+            script.async = true;
+            script.defer = true;
+            document.head.appendChild(script);
+        })();
+    </script>
+
+    <!-- Game Script -->
+    <script src="game.js"></script>
+</body>
+
+</html>
